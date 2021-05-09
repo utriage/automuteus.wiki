@@ -8,7 +8,7 @@ https://www.utriage.net
 * 実体はよく使われているAmongUsのDiscord自動ミュートbotの[AutoMuteUs](https://github.com/denverquane/automuteus)です
 * ドキュメントによると自分でbotをホストするなら古めの2.4.3というバージョンを使え、とのことだったので、masterを2.4.3にしてあります
 * [Heroku](https://ut-amongus-bot.herokuapp.com/)の個人アカウントにインストールしてあります。無料枠なので、月1000時間までしか起動できません。
-  * **たぶん**ですが、DiscordのUTサーバに発言がない時間帯はスリープしてくれると思うので、無料枠使い切ることはないんじゃないかと。
+  * Botは起動するとDiscordサーバのGateway API（Websocket API）に接続し、Discord上のメッセージなどを監視し始めます。
   * スリープから復帰した瞬間は、`.au`コマンドが二重に認識されてしまったりすることがあると思いますが、復帰して1～2分したら安定して処理してくれると思います
 
 # つかいかた
@@ -27,15 +27,20 @@ https://www.utriage.net
   * チャットチャンネル
     * <img src="https://github.com/utriage/automuteus/blob/master/assets/Ready2.png" width="400" />
 
+# スリープしないようにする
+
+* AutoMuteUs Botは起動するとDiscordサーバに自分から接続し、この接続を維持して投稿の検知やミュート・ミュート解除の司令ををやり取りしますが、Herokuサーバ上のBotは**「Webリクエスト」（たとえばブラウザでBotのURLを閲覧する）が30分間ないとスリープしてしまいます**
+* つまりゲームをしている間、定期的に[Botの死活監視URL: https://ut-amongus-bot.herokuapp.com/](https://ut-amongus-bot.herokuapp.com/)をクリックすればスリープを防げる
+
 # しくみ
 
 * ホストのPC
   * AmongUsゲームアプリ - 普通にゲームを実行
   * AmongUsCapture - ↑のAmongUsゲームアプリを監視、↓のAutoMuteUs Botに「誰が何色か」などを伝達し、「誰をMuteしろ」「Muteを解除しろ」などの司令を送る
 * Herokuのサーバ（クラウドのどこかにある）
-  * AutoMuteUs Bot - ↑のAmongUsCaptureからの情報を受け取って、現在のゲームセッションで「誰が何色か」などを記憶し、↓のDiscord UTサーバに「ユーザだれそれをMute」「Muteを解除」などのリクエストを送る
+  * AutoMuteUs Bot - ↑のAmongUsCaptureからの情報を受け取って、現在のゲームセッションで「誰が何色か」などを記憶し、↓のDiscord UTサーバに「ユーザだれそれをMute」「Muteを解除」などのリクエストを送る。それ以外に、↓のDiscord UTサーバ上でのメッセージのやり取りを監視し、`.au new`などのコマンドに反応する
 * Discordのサーバ（クラウドのどこかにある）
-  * UTサーバ - ↑のAutoMuteUs Botからのリクエストに応じて、ユーザをMuteしたりMute解除したりする
+  * UTサーバ - ↑のAutoMuteUs Botからのリクエストに応じて、ユーザをMuteしたりMute解除したりするほか、メンバーのメッセージのやり取りをAutoMuteUs Botに継続的に送信する
 
 Discordのサーバは1つのBotや連携アプリから過剰な量のリクエストを受け取ると流量制限をすることがある。
 AutoMuteUsの公式Botが150ゲーム程度しか同時に開催できないのはそのため。
