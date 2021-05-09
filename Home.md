@@ -7,12 +7,13 @@ https://www.utriage.net
 
 * 実体はよく使われているAmongUsのDiscord自動ミュートbotの[AutoMuteUs](https://github.com/denverquane/automuteus)です
 * ドキュメントによると自分でbotをホストするなら古めの2.4.3というバージョンを使え、とのことだったので、masterを2.4.3にしてあります
-* Herokuの個人アカウントにインストールしてあります。無料枠なので、月1000時間までしか起動できません。
+* [Heroku](https://ut-amongus-bot.herokuapp.com/)の個人アカウントにインストールしてあります。無料枠なので、月1000時間までしか起動できません。
   * **たぶん**ですが、DiscordのUTサーバに発言がない時間帯はスリープしてくれると思うので、無料枠使い切ることはないんじゃないかと。
   * スリープから復帰した瞬間は、`.au`コマンドが二重に認識されてしまったりすることがあると思いますが、復帰して1～2分したら安定して処理してくれると思います
 
 # つかいかた
 
+* [**このリンク**](https://ut-amongus-bot.herokuapp.com/)をクリックすると、Botがスリープから復帰します。"Auto-Mute Us is up and running."と表示されればOK
 * ゲームに参加する誰か一人が、[AmongUsCapture](https://github.com/automuteus/amonguscapture)というゲームの内容を監視するアプリをインストールしてください。
   * たぶん[ここ](https://github.com/automuteus/capture-install/releases/latest/download/CaptureInstaller.bat)からインストールスクリプトをダウンロードして、実行するのが早い
 * AmongUsCaptureをインストールしてる一人がホスト（代表者）になります。ホストはAmongUsを起動してゲームを作成し、ロビーに入った状態でAmongUsCaptureを起動してください。
