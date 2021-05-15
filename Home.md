@@ -19,6 +19,7 @@ https://www.utriage.net
 
 # つかいかた
 
+* 【前提】Discordは、全員ブラウザ版ではなく **アプリ版を使用しましょう。** ブラウザ版は高速でメンバーのMute/Unmuteが行われると他の人の声が聞こえなくなったりします。
 * [**このリンク**](https://ut-amongus-bot.herokuapp.com/)をクリックすると、Botがスリープから復帰します。"Auto-Mute Us is up and running."と表示されればOK
 * ゲームに参加する誰か一人が、[AmongUsCapture](https://github.com/automuteus/amonguscapture)というゲームの内容を監視するアプリをインストールしてください。
   * たぶん[ここ](https://github.com/automuteus/capture-install/releases/latest/download/CaptureInstaller.bat)からインストールスクリプトをダウンロードして、実行するのが早い
