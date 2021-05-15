@@ -13,7 +13,7 @@ https://www.utriage.net
 
 # スリープしないようにする
 
-* AutoMuteUs Botは起動するとDiscordサーバに自分から接続し、この接続を維持して投稿の検知やミュート・ミュート解除の司令ををやり取りしますが、Herokuサーバ上のBotは**「Webリクエスト」（たとえばブラウザでBotのURLを閲覧する）が30分間ないとスリープしてしまいます**
+* AutoMuteUs Botは起動するとDiscordサーバに自分から接続し、この接続を維持して投稿の検知やミュート・ミュート解除の司令ををやり取りしますが、Herokuサーバ上のBotは **「Webリクエスト」（たとえばブラウザでBotのURLを閲覧する）が30分間ないとスリープしてしまいます**
   * Discord上でのチャットのやり取りなどはBotへのWebリクエストを発生させないので、スリープ防止にはなりません
 * つまりゲームをしている間、定期的に[Botの死活監視URL: https://ut-amongus-bot.herokuapp.com/](https://ut-amongus-bot.herokuapp.com/)をクリックすればスリープを防げます
 
